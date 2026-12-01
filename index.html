@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Sembako HSRR - Kebutuhan Pokok Lengkap & Hemat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <h2>🛒 <span>HSRR.</span></h2>
+        </div>
+
+        <nav class="nav-links">
+            <a href="#katalog">Produk</a>
+            <a href="#tim">Tim Kami</a>
+        </nav>
+
+        <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="search-input" placeholder="Cari beras, minyak, telur, gula, mie, minuman..." oninput="filterProducts()">
+        </div>
+
+        <div class="header-actions">
+            <div class="cart-btn" onclick="toggleCart()">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge"><i class="fa-solid fa-leaf"></i> Toko Sembako Terpercaya Purwakarta</span>
+            <h1>Kebutuhan Pokok Lengkap & Hemat di <span>TOKO HSRR</span></h1>
+            <p>Menyediakan beras, minyak goreng, telur, gula pasir, bumbu dapur, hingga aneka minuman harian berkualitas dengan harga bersahabat untuk keluarga.</p>
+            <div class="hero-buttons">
+                <a href="#katalog" class="btn-primary">Belanja Sekarang <i class="fa-solid fa-arrow-down"></i></a>
+                <a href="#tim" class="btn-secondary"><i class="fa-solid fa-users"></i> Tim Pengembang</a>
+            </div>
+        </div>
+    </section>
+
+    <main class="container" id="katalog">
+        <div class="section-header">
+            <h2>Katalog Produk Sembako</h2>
+            <div class="category-filters">
+                <button class="filter-btn active" onclick="setCategory('all', this)">Semua</button>
+                <button class="filter-btn" onclick="setCategory('beras', this)">Beras</button>
+                <button class="filter-btn" onclick="setCategory('minyak', this)">Minyak</button>
+                <button class="filter-btn" onclick="setCategory('telur', this)">Telur & Gula</button>
+                <button class="filter-btn" onclick="setCategory('bumbu', this)">Bumbu & Mie</button>
+                <button class="filter-btn" onclick="setCategory('minuman', this)">Minuman</button>
+            </div>
+        </div>
+
+        <div class="product-grid" id="product-container"></div>
+    </main>
+
+    <section class="team-section" id="tim">
+        <div class="team-container">
+            <div class="team-header">
+                <span class="team-badge"><i class="fa-solid fa-code"></i> Kelompok 7 • Project Exhibition</span>
+                <h2>Tim Pengembang <span>TOKO HSRR</span></h2>
+                <p>Dirancang dan dikembangkan oleh siswa Kelompok 7 untuk menghadirkan kemudahan transaksi sembako digital.</p>
+            </div>
+
+            <div class="team-showcase">
+                <div class="team-card">
+                    <div class="team-photo-ring">
+                        <img src="radiy.jpg" alt="Radit">
+                    </div>
+                    <h3>Radit</h3>
+                    <span class="team-role">Frontend & UI/UX Developer</span>
+                    <p>Perancang antarmuka web, tata letak responsif, dan sistem katalog produk.</p>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo-ring">
+                        <img src="fajar.jpg" alt="Fazar">
+                    </div>
+                    <h3>Fazar</h3>
+                    <span class="team-role">Logic & Data Specialist</span>
+                    <p>Pengelola data produk sembako, fitur pencarian, dan integrasi keranjang belanja.</p>
+                </div>
+
+                <div class="team-card">
+                    <div class="team-photo-ring">
+                        <img src="imgvi.jpg" alt="Elvira">
+                    </div>
+                    <h3>Elvira</h3>
+                    <span class="team-role">Content & Quality Assurance</span>
+                    <p>Penyusun informasi produk, pengujian alur checkout WhatsApp, dan dokumentasi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-overlay" onclick="toggleCart()"></div>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-bag-shopping"></i> Keranjang Belanja</h3>
+                <span class="close-btn" onclick="toggleCart()">&times;</span>
+            </div>
+
+            <div class="modal-body" id="cart-items"></div>
+
+            <div class="modal-footer">
+                <div class="total-price">
+                    <span>Total Pembayaran</span>
+                    <h3 id="cart-total">Rp 0</h3>
+                </div>
+                <button class="btn-checkout" onclick="checkoutWA()">
+                    <i class="fa-brands fa-whatsapp"></i> Pesan via WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-store"></i>
+                    <h3>TOKO SEMBAKO HSRR</h3>
+                </div>
+                <p>Solusi belanja kebutuhan pokok harian secara praktis, cepat, dan hemat langsung dari ponsel Anda.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Navigasi Cepat</h4>
+                <ul>
+                    <li><a href="#katalog">Katalog Produk Sembako</a></li>
+                    <li><a href="#tim">Tim Pengembang (Kelompok 7)</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Kontak Toko</h4>
+                <p><i class="fa-solid fa-location-dot"></i> Purwakarta, Jawa Barat</p>
+                <p><i class="fa-brands fa-whatsapp"></i> +62 895-3694-58754</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 Toko Sembako HSRR. Dikembangkan oleh Tim Pengembang HSRR (Kelompok 7).</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
